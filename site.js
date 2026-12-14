@@ -11,6 +11,13 @@
   addEventListener('scroll', onScroll, {passive: true});
   onScroll();
 
+  // Back to top: scroll the window itself (an anchor jump to the sticky header does nothing)
+  document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    history.replaceState(null, '', location.pathname + location.search);
+  }));
+
   // Animated previews load and play only while on screen; never with reduced motion
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const vids = document.querySelectorAll('video[data-src]');
